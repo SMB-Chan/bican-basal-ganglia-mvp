@@ -79,5 +79,33 @@ class LearningTests(unittest.TestCase):
         self.assertAlmostEqual(np.mean(np.array(wants) == 2), 0.8, delta=0.03)
 
 
+class PinnedDataTests(unittest.TestCase):
+    def test_prefix_candidates_cover_every_prefix(self):
+        selection = ROOT / "selection"
+        prefix = json.loads((selection / "data" / "ajimee_zenz_prefix_candidates.json").read_text(encoding="utf-8"))
+        static = json.loads((selection / "data" / "ajimee_zenz_candidates.json").read_text(encoding="utf-8"))["items"]
+        self.assertEqual([r["item"] for r in prefix["items"]], list(range(200)))
+        self.assertEqual(sum(len(r["steps"]) for r in prefix["items"]), 5820)
+        empty = 0
+        for row, item in zip(prefix["items"], static):
+            self.assertEqual(len(row["steps"]), len(item["input"]))
+            self.assertTrue(row["steps"][0] and row["steps"][-1])
+            for cands in row["steps"]:
+                empty += not cands
+                logp = [c["logprob"] for c in cands]
+                self.assertLessEqual(len(cands), 4)
+                self.assertEqual(logp, sorted(logp, reverse=True))
+        self.assertEqual(empty, 5)
+
+    def test_committed_runs_match_their_manifests(self):
+        import hashlib
+        for name in ("results_sequential", "results_sequential_scaled3", "results_learning", "results_streaming"):
+            out = ROOT / "selection" / name
+            manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+            for file, digest in manifest["files_sha256"].items():
+                with self.subTest(run=name, file=file):
+                    self.assertEqual(hashlib.sha256((out / file).read_bytes()).hexdigest(), digest)
+
+
 if __name__ == "__main__":
     unittest.main()

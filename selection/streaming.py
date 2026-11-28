@@ -175,7 +175,14 @@ def load_items():
     rows = sorted(prefix["items"], key=lambda r: r["item"])
     if [r["item"] for r in rows] != list(range(len(static))):
         raise ValueError("Prefix candidates must cover every benchmark item once")
-    return prefix["manifest"], [(r["steps"], static[r["item"]]["expected_output"]) for r in rows]
+    items = []
+    for r in rows:
+        steps = []
+        for cands in r["steps"]:
+            # 5 of 5,820 prefixes produced no complete beam; the display then keeps the previous candidates.
+            steps.append(cands if cands else steps[-1])
+        items.append((steps, static[r["item"]]["expected_output"]))
+    return prefix["manifest"], items
 
 
 def execute(config, protocol, out, data, seeds, max_items=None):
@@ -308,9 +315,9 @@ def figure(out, summary, protocol):
     for ax, gain in zip(np.atleast_1d(axes), gains):
         rows = [r for r in summary if r["gain_mv_per_nat"] == gain]
         hyst = sorted([r for r in rows if r["method"] == "argmax" or r["method"].startswith("hysteresis")],
-                      key=lambda r: r["rewritten_chars_per_item"])
+                      key=lambda r: 0.0 if r["method"] == "argmax" else float(r["method"].split("_")[1]))
         ax.plot([r["rewritten_chars_per_item"] for r in hyst], [100 * r["final_accuracy"] for r in hyst],
-                color="#666666", lw=2, marker="o", ms=5, label="argmax / hysteresis")
+                color="#666666", lw=2, marker="o", ms=5, label="argmax → hysteresis h (nats)")
         for r in hyst:
             ax.annotate("h=0" if r["method"] == "argmax" else "h=" + r["method"].split("_")[1],
                         (r["rewritten_chars_per_item"], 100 * r["final_accuracy"]), textcoords="offset points",

@@ -25,6 +25,8 @@
 
 - [IME候補選択の結果](selection/RESULTS.md)
 - [IME候補選択の手順・判定基準・再現方法](selection/PROTOCOL.md)
+- [打鍵ごとの更新・逐次判断・確定からの学習での比較](selection/RESULTS_DYNAMIC.md)
+- [動的な設定の手順と事前の判定基準](selection/PROTOCOL_DYNAMIC.md)
 
 ## 再現手順
 

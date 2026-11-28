@@ -1,0 +1,8 @@
+PASS | simulate_channels reproduces model.simulate spike for spike under constant drive (test_dynamic)
+PASS | prefix candidates: 200 items, 5,820 prefixes, at most 4 candidates each sorted by log-probability; 5 empty prefixes (none first or last) carry the previous candidates forward
+PASS | streaming: seed 11 and the deterministic selectors re-run on the first 20 items reproduced all 520 rows exactly
+PASS | learning: seed 23 re-run on the first 10 items reproduced all 1,200 presentation rows exactly
+PASS | sequential and learning manifests: SHA-256 of decisions, GPi counts and presentations match (test_dynamic)
+PASS | all 32 unit tests
+NOTE | protocol_dynamic.json and PROTOCOL_DYNAMIC.md were committed (a2d4967) before any basal ganglia run of stages 3-5
+NOTE | post hoc: wider BG readout windows and 3x input scale in stage 4 were added after the seed-11 smoke run

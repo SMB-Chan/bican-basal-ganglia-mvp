@@ -1,0 +1,28 @@
+{
+  "H4_G1": true,
+  "H5_G1": false,
+  "H5_G1_dominated_by": [
+    "argmax",
+    "hysteresis_0.5",
+    "hysteresis_1"
+  ],
+  "lca_dominating_bg_G1": [
+    "lca_tau50_b0",
+    "lca_tau50_b1",
+    "lca_tau200_b0",
+    "lca_tau200_b1"
+  ],
+  "H4_G2": false,
+  "H5_G2": false,
+  "H5_G2_dominated_by": [
+    "argmax",
+    "hysteresis_0.5",
+    "hysteresis_1"
+  ],
+  "lca_dominating_bg_G2": [
+    "lca_tau50_b0",
+    "lca_tau50_b1",
+    "lca_tau200_b0",
+    "lca_tau200_b1"
+  ]
+}

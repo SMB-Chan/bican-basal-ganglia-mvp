@@ -48,4 +48,4 @@ ABC Atlasはアカウント不要の公開AWSバケット `allen-brain-cell-atla
 | zenz-v3.1-small | revision `344612e331bf3ba752a9bfef6633c93c6b933ebb`、`model.safetensors` SHA-256 `e167291d…5e8f` | CC BY-SA 4.0 | 候補生成と対数確率 [Hugging Face](https://huggingface.co/Miwa-Keita/zenz-v3.1-small) |
 | AzooKeyKanaKanjiConverter | コミット `2ded571b756c65467a36cd9e02d06f2d828047fc` の `ZenzPromptBuilder.swift` | 同リポジトリの表示に従う（コードは同梱しない） | zenz v3のプロンプト書式の確認 [リポジトリ](https://github.com/azooKey/AzooKeyKanaKanjiConverter) |
 
-`selection/data/ajimee_zenz_candidates.json` は、上記ベンチマークの読み・許容解と、zenzが生成した候補文字列を含む派生物であり、**CC BY-SA 4.0** で提供する。基底核の選択を逐次判断の最適検定とみなす理論は、[Bogacz & Gurney (2007)](https://pubmed.ncbi.nlm.nih.gov/17206871/) を参照した。今回の実験は静的な候補選択のみで、この理論の逐次判断の部分は検証していない。
+`selection/data/ajimee_zenz_candidates.json` と `selection/data/ajimee_zenz_prefix_candidates.json`（読みの各前置部分に対するzenzの上位4候補）は、上記ベンチマークの読み・許容解と、zenzが生成した候補文字列を含む派生物であり、**CC BY-SA 4.0** で提供する。基底核の選択を逐次判断の最適検定とみなす理論は、[Bogacz & Gurney (2007)](https://pubmed.ncbi.nlm.nih.gov/17206871/) を参照した。逐次判断はIME候補ではなく合成課題で比較した（`selection/RESULTS_DYNAMIC.md` の段階4）。皮質での証拠の積算を含まない点で、理論の設定とは異なる。
