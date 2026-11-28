@@ -1,0 +1,23 @@
+{
+  "channels": 4,
+  "condition": "D",
+  "seeds": [11, 23, 37, 51, 67, 83],
+  "calibration_equal_trials": 20,
+  "equal_trials": 40,
+  "psychometric_deltas_mv": [0.5, 1.0, 2.0, 3.0, 5.0],
+  "psychometric_repeats_per_channel": 3,
+  "readouts": ["absolute", "baseline_relative", "calibrated"],
+  "primary_readout": "calibrated",
+  "ime": {
+    "candidates_file": "data/ajimee_zenz_candidates.json",
+    "top_delta_mv": 5.0,
+    "gains_mv_per_nat": [1.0, 2.0],
+    "primary_gain_mv_per_nat": 1.0
+  },
+  "noise_matched_draws": 2000,
+  "noise_fit_grid_mv": [0.05, 6.0, 0.05],
+  "bootstrap_replicates": 5000,
+  "bootstrap_seed": 482911,
+  "selective_coverages": [0.5, 0.8],
+  "noninferiority_margin_points": 2.0
+}

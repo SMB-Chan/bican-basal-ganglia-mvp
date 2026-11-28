@@ -19,6 +19,13 @@
 - [マカクMERSCOPE実座標の予備解析](spatial/RESULTS.md)
 - [皮質刺激の設定用・評価用の資料](identifiability/CORTICAL_BENCHMARK.md)
 
+## IME候補選択への適用
+
+4チャネルに拡張したモデルで、かな漢字変換モデル（zenz）の上位4候補から1つを選ばせ、argmaxと比較した。
+
+- [IME候補選択の結果](selection/RESULTS.md)
+- [IME候補選択の手順・判定基準・再現方法](selection/PROTOCOL.md)
+
 ## 再現手順
 
 Python 3.12で動作を確認した。ZIPを展開し、このREADMEがあるフォルダで実行する。解析時にネット接続は不要。依存パッケージの初回導入と、同梱アトラスを省いた場合の再取得には接続が必要。

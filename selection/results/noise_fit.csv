@@ -1,0 +1,4 @@
+readout,sigma_mv,loglik,at_grid_edge,trials
+absolute,2.15,-722.3751661136752,False,600
+baseline_relative,1.6,-672.5391615446335,False,600
+calibrated,1.15,-600.0440613638212,False,600

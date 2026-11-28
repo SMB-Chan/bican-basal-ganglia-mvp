@@ -1,0 +1,8 @@
+PASS | channels=2 reproduces the published seed-11 trials, rates, graph statistics, edge matrices and all four network npz files exactly
+PASS | channels=4 keeps every cell position of channels=2 and gives each group equal counts per channel (GPi 45 per channel)
+PASS | 6 seeds x (20 calibration + 40 equal-input + 60 psychometric) synthetic trials and 6 x 200 items x 2 gains IME trials, 3,120 simulations
+PASS | seed 11 re-run reproduced all 120 synthetic and 400 IME rows exactly
+PASS | candidate file: 200 items, 4 distinct candidates each, sorted by log-probability, correctness equals exact match to expected_output
+PASS | benchmark SHA-256 e9eb668f... at AJIMEE-Bench commit 401666cd; zenz-v3.1-small revision 344612e3 (model.safetensors SHA-256 e167291d...)
+PASS | all 25 unit tests, including channel balance, readout ties, fractional-label AUROC against the pairwise definition, and result hashes
+NOTE | timing.csv holds wall-clock seconds and is excluded from files_sha256

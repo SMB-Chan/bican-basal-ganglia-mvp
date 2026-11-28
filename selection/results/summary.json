@@ -1,0 +1,12 @@
+{
+  "excluded_items_fewer_than_2_candidates": [],
+  "seconds_per_trial_median": 0.01953057150001314,
+  "trials_timed": 3120,
+  "candidate_rank_of_first_correct": [
+    107,
+    20,
+    6,
+    2,
+    65
+  ]
+}

@@ -1,0 +1,5 @@
+# Only for prepare_candidates.py (candidate generation). Install torch from the CPU index:
+#   pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0
+transformers==5.24.1
+safetensors==0.8.0

@@ -28,15 +28,17 @@ class Graph:
     lengths: np.ndarray
 
 
-def population(config, atlas, seed):
+def population(config, atlas, seed, channels=2):
     groups = config["groups"]
     names = tuple(groups)
     counts = [groups[name]["n"] for name in names]
-    if any(n < 2 or n % 2 for n in counts):
-        raise ValueError("Each group must have a positive, even count for the two channels")
+    if channels < 2 or any(n < channels or n % channels for n in counts):
+        raise ValueError(f"Each group must have a positive count divisible by the {channels} channels")
     cell_type = np.repeat(np.arange(len(names)), counts)
     rng = np.random.default_rng(np.random.SeedSequence([seed, 0]))
-    channel = np.concatenate([rng.permutation(np.repeat([0, 1], n // 2)) for n in counts])
+    # A permutation draws the same random numbers for any label multiset of the same length,
+    # so positions do not depend on the channel count and channels=2 keeps the original labels.
+    channel = np.concatenate([rng.permutation(np.repeat(np.arange(channels), n // channels)) for n in counts])
     xyz = np.empty((len(cell_type), 3))
     regions = np.array([groups[name]["region"] for name in names])[cell_type]
     for region in dict.fromkeys(regions):
