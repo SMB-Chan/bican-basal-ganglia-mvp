@@ -8,3 +8,4 @@ identifiability/results/** -text whitespace=cr-at-eol
 config.json -text
 selection/results/** -text whitespace=cr-at-eol
 selection/data/** -text
+selection/results_*/** -text whitespace=cr-at-eol

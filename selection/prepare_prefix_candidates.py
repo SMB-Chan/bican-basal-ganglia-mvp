@@ -9,6 +9,7 @@ import argparse
 import hashlib
 import json
 import platform
+import sys
 from importlib.metadata import version
 from pathlib import Path
 
@@ -16,8 +17,23 @@ from selection.prepare_candidates import (BENCH_COMMIT, BENCH_FILE, BENCH_SHA256
                                           candidates_for)
 
 
+def merge(shards, out):
+    parts = [json.loads(Path(p).read_text(encoding="utf-8")) for p in shards]
+    manifest = {k: v for k, v in parts[0]["manifest"].items() if k != "shard"}
+    if any({k: v for k, v in p["manifest"].items() if k != "shard"} != manifest for p in parts):
+        raise ValueError("Shards were generated with different settings")
+    items = sorted((row for p in parts for row in p["items"]), key=lambda r: r["item"])
+    if [r["item"] for r in items] != list(range(len(items))):
+        raise ValueError("Shards do not cover each item exactly once")
+    manifest["shards"] = len(parts)
+    out.write_text(json.dumps({"manifest": manifest, "items": items}, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    if len(sys.argv) > 1 and sys.argv[1] == "merge":
+        merge(sys.argv[3:], Path(sys.argv[2]))
+        return
+    parser = argparse.ArgumentParser(description=__doc__ + "\nMerge shards: merge OUT SHARD [SHARD ...]")
     parser.add_argument("--bench", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--k", type=int, default=4)
