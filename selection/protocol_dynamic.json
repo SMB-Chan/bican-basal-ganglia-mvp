@@ -1,0 +1,48 @@
+{
+  "channels": 4,
+  "condition": "D",
+  "seeds": [11, 23, 37, 51, 67, 83],
+  "readout": "calibrated",
+  "calibration_runs": 20,
+  "bootstrap_replicates": 5000,
+  "bootstrap_seed": 905113,
+  "static_noise_sigma_mv": 1.15,
+  "streaming": {
+    "prefix_candidates_file": "data/ajimee_zenz_prefix_candidates.json",
+    "baseline_ms": 200,
+    "keystroke_ms": 150,
+    "display_window_ms": 100,
+    "final_hold_ms": 300,
+    "final_window_ms": 200,
+    "calibration_cue_ms": 1000,
+    "calibration_skip_ms": 200,
+    "top_delta_mv": 5.0,
+    "gains_mv_per_nat": [1.0, 2.0],
+    "hysteresis_nats": [0.5, 1.0, 2.0, 4.0],
+    "noise_sigma_display_mv": 1.626,
+    "lca": {"tau_ms": [50, 200], "leak": 1.0, "inhibition": [0.0, 1.0, 2.0]}
+  },
+  "sequential": {
+    "baseline_ms": 200,
+    "evidence_ms": 1000,
+    "drift_mv": 1.0,
+    "noise_mv_per_ms": [4.0, 8.0],
+    "trials_per_target": 10,
+    "window_ms": 50,
+    "first_decision_ms": 50,
+    "bg_thresholds_hz": [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20],
+    "msprt_thresholds": [0.5, 0.7, 0.8, 0.9, 0.95, 0.98, 0.99, 0.995, 0.999],
+    "fixed_times_ms": [50, 100, 150, 200, 300, 400, 500, 700, 1000],
+    "lca": {"tau_ms": 100, "leak": 0.1, "inhibition": 0.1, "thresholds": [0.25, 0.5, 1, 1.5, 2, 3, 4, 6, 8]},
+    "matched_rt_ms": [150, 300, 500]
+  },
+  "learning": {
+    "presentations": 10,
+    "learning_rate": 0.5,
+    "value_drive_mv": 5.0,
+    "top_delta_mv": 5.0,
+    "gain_mv_per_nat": 1.0,
+    "consistent_probability": [1.0, 0.8],
+    "noninferiority_margin_points": 2.0
+  }
+}
